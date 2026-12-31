@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronCore Gym | Memberships</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">IC</span>
+        <span>IronCore Gym</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="members.html" class="nav-link">Members</a>
+        <a href="memberships.html" class="nav-link active">Memberships</a>
+        <a href="payments.html" class="nav-link">Payments</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="btn btn-outline btn-block">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Memberships</h1>
+        <div class="topbar-actions">
+          <button id="add-plan-btn" class="btn btn-outline">+ New Plan</button>
+          <button id="assign-btn" class="btn btn-primary">+ Assign Plan</button>
+        </div>
+      </header>
+
+      <div id="membership-alert" class="alert hidden"></div>
+
+      <section class="card">
+        <h2>Membership Plans</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Duration</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="plans-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Assigned Memberships</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Start Date</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="assignments-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Plan Modal -->
+  <div class="modal-overlay hidden" id="plan-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="plan-modal-title">New Membership Plan</h3>
+        <button class="modal-close" id="plan-modal-close">&times;</button>
+      </div>
+      <form id="plan-form">
+        <input type="hidden" id="plan-id" />
+        <div class="form-group">
+          <label for="p-name">Plan Name</label>
+          <input type="text" id="p-name" placeholder="Monthly Plan" required />
+        </div>
+        <div class="form-group">
+          <label for="p-duration">Duration (months)</label>
+          <input type="number" id="p-duration" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="p-price">Price ($)</label>
+          <input type="number" id="p-price" min="0" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="p-description">Description</label>
+          <input type="text" id="p-description" placeholder="Optional" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="plan-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Modal -->
+  <div class="modal-overlay hidden" id="assign-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Assign Plan to Member</h3>
+        <button class="modal-close" id="assign-modal-close">&times;</button>
+      </div>
+      <form id="assign-form">
+        <div class="form-group">
+          <label for="a-member">Member</label>
+          <select id="a-member" required></select>
+        </div>
+        <div class="form-group">
+          <label for="a-plan">Plan</label>
+          <select id="a-plan" required></select>
+        </div>
+        <div class="form-group">
+          <label for="a-start">Start Date</label>
+          <input type="date" id="a-start" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="assign-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/memberships.js"></script>
+</body>
+</html>
